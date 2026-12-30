@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Casey Ortiz portfolio</title>
+<meta name="claude:search" content="A video editor's portfolio website with fifteen finished pieces: vertical ads, podcast clips, testimonials, a product film and lessons. Visitors scrub a reel on an editing timeline, browse a gallery and open any video in a full player. Lavender and deep aubergine with a red playhead. Also called a showreel or video editing portfolio.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Casey Ortiz, video editor. Fifteen finished pieces: ads, podcast clips, testimonials, a product film and lessons.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d0f2b'/%3E%3Cpath d='M11 8l14 8-14 8z' fill='%23ff4324'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root{color-scheme:light;--field:#cdbdff;--page:#fff;--ink:#1d0f2b;--soft:#574768;--deep:#1d0f2b;--clip:#cdbdff;--hot:#ff4324}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--field:#2a1840;--page:#170b24;--ink:#f3edff;--soft:#c1b2d8}}
+:root[data-theme=dark]{color-scheme:dark;--field:#2a1840;--page:#170b24;--ink:#f3edff;--soft:#c1b2d8}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.5 Archivo,Helvetica,Arial,sans-serif;overflow-x:hidden;overflow-x:clip}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-weight:800;font-stretch:125%;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(46px,8vw,112px)}
+h2{font-size:clamp(32px,4.4vw,52px)}
+h3{font-size:18px;font-weight:700;line-height:1.25}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:4px;background:var(--deep);color:#fff;font-weight:700;text-decoration:none}
+.btn:hover{background:var(--hot);color:var(--deep)}
+
+/* opening screen */
+.top{background:var(--field);overflow:hidden;overflow:clip}
+.top .btn{background:var(--ink);color:var(--page)}.top .btn:hover{background:var(--hot);color:var(--deep)}
+.top nav{display:flex;justify-content:flex-end;gap:26px;padding:12px max(5vw,16px) 0;max-width:1400px;margin:auto}
+.top nav a{min-height:44px;display:flex;align-items:center;font-weight:700;text-decoration:none}
+.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4vw;align-items:center;padding:8px max(5vw,16px) 36px;max-width:1400px;margin:auto}
+.hero p{font-size:clamp(17px,1.7vw,22px);line-height:1.4;max-width:30em;margin:22px 0 28px}
+.stage{position:relative;height:min(60vh,580px,38vw)}
+.stage>*{position:absolute;top:50%;left:50%;aspect-ratio:9/16;object-fit:cover;background:var(--deep)}
+.stage .side{height:78%;transform:translate(-50%,-50%) translateX(var(--x));filter:none}
+#prev{--x:-74%}#next{--x:74%}
+#reel{height:100%;transform:translate(-50%,-50%);box-shadow:0 0 0 6px var(--deep)}
+
+.line{background:var(--deep);color:#f3edff;padding:14px 0 18px}
+.bar{display:flex;align-items:center;gap:8px 18px;padding:0 max(5vw,16px);margin-bottom:10px}
+.bar button{width:48px;height:48px;border-radius:50%;background:#f3edff;color:var(--deep);display:grid;place-items:center;flex:none}
+.bar button:hover{background:var(--hot)}
+.bar svg{width:20px;height:20px;fill:currentColor}
+.now{flex:1;font-weight:700;line-height:1.25}
+.now a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.time{font-variant-numeric:tabular-nums;flex:none}
+.scroll{overflow-x:auto;padding:0 max(5vw,16px);scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.track{position:relative;min-width:1100px}
+.track input{appearance:none;-webkit-appearance:none;display:block;width:100%;height:30px;margin:0;cursor:ew-resize;background:
+ repeating-linear-gradient(90deg,#8d7bb0 0 1px,transparent 1px calc(100%/15)) 0 100%/100% 14px no-repeat,
+ repeating-linear-gradient(90deg,#5d4b7c 0 1px,transparent 1px calc(100%/75)) 0 100%/100% 7px no-repeat}
+.track input::-webkit-slider-thumb{-webkit-appearance:none;width:1px;height:30px;opacity:0}
+.track input::-moz-range-thumb{width:1px;height:30px;opacity:0;border:0}
+.clips{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:2px}
+.clips button{padding:0;text-align:left;background:var(--clip);color:var(--deep);border-radius:3px;overflow:hidden}
+.clips img{width:100%;height:58px;object-fit:cover;object-position:50% 34%}
+.clips span{display:block;font-size:13px;font-weight:600;line-height:24px;padding:0 5px;white-space:nowrap;overflow:hidden}
+.clips [aria-current=true]{background:var(--hot)}
+.head{position:absolute;top:0;bottom:-6px;left:0;width:2px;margin-left:-1px;background:var(--hot);pointer-events:none}
+.head::before{content:"";position:absolute;top:0;left:-7px;width:16px;height:18px;background:var(--hot);clip-path:polygon(0 0,100% 0,100% 55%,50% 100%,0 55%)}
+
+/* gallery */
+.lead{color:var(--soft);max-width:36em;margin-top:14px}
+.tall,.wide{display:grid;gap:36px 20px;margin-top:36px}
+.tall{grid-template-columns:repeat(4,minmax(0,1fr))}
+.wide{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{display:block;text-decoration:none}
+.shot{position:relative;aspect-ratio:9/16;background:var(--deep);overflow:hidden;border-radius:4px;margin-bottom:12px}
+.wide .shot{aspect-ratio:16/9}
+.shot>img,.shot>video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+.shot b{position:absolute;right:8px;bottom:8px;background:var(--deep);color:#fff;font-size:14px;font-weight:600;line-height:1;padding:6px 8px;border-radius:3px;font-variant-numeric:tabular-nums}
+.card p{color:var(--soft);font-size:16px;line-height:1.4;margin-top:4px}
+.card:hover h3{text-decoration:underline;text-decoration-color:var(--hot);text-decoration-thickness:3px;text-underline-offset:4px}
+.card:hover b{background:var(--hot);color:var(--deep)}
+.sub{margin-top:clamp(56px,7vw,96px)}
+
+/* moments */
+.look{background:var(--field)}
+.look ul{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 20px}
+.look img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;margin-bottom:14px}
+.look p{font-size:16px;line-height:1.4;margin:6px 0 4px}
+.look li a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration-color:var(--hot);text-decoration-thickness:3px;text-underline-offset:5px}
+
+footer{background:var(--deep);color:#f3edff}
+footer .in{display:flex;flex-wrap:wrap;gap:28px 48px;justify-content:space-between;align-items:end}
+footer p{margin-top:12px;color:#c1b2d8}
+footer .btn{background:var(--clip);color:var(--deep)}
+#mail{font-size:clamp(18px,2.4vw,28px);font-weight:700;overflow-wrap:anywhere}
+
+/* player */
+dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--deep);color:#f3edff;overflow:auto}
+dialog::backdrop{background:var(--deep)}
+.play{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,340px);gap:32px;align-items:center;padding:24px max(4vw,16px)}
+.play video{margin:auto;max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);width:auto;background:#000}
+.play h2{font-size:clamp(28px,3vw,40px);outline:0}
+.play p{margin:14px 0 26px;color:#d6c9ea}
+.keys{display:flex;flex-wrap:wrap;gap:10px}
+.keys button{min-height:48px;padding:0 18px;border-radius:4px;background:#3a2653;font-weight:700}
+.keys button:hover{background:var(--hot);color:var(--deep)}
+.keys #close{background:var(--clip);color:var(--deep)}
+
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);gap:28px;padding-bottom:28px}.hero p{margin:14px 0 18px}.stage{height:clamp(360px,50vh,480px)}.tall{grid-template-columns:repeat(3,minmax(0,1fr))}.look ul{grid-template-columns:repeat(2,minmax(0,1fr))}.wide{grid-template-columns:repeat(2,minmax(0,1fr))}.wide .card:first-child{grid-column:1/-1}}
+@media(max-width:640px){
+ .tall{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.wide{grid-template-columns:minmax(0,1fr)}
+ .play{grid-template-columns:minmax(0,1fr);align-content:start;gap:18px;padding-top:16px}
+ .play video{max-height:66vh;max-height:66dvh}.play p{margin:8px 0 16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#closer">Look closer</a><a href="#contact" data-contact hidden>Contact</a></nav>
+  <div class="hero">
+    <div>
+      <h1>Casey Ortiz</h1>
+      <p>Video editor. I cut ads, podcast clips, testimonials, product films and lessons, mostly for vertical feeds.</p>
+      <a class="btn" href="#work">See the 15 videos</a>
+    </div>
+    <div class="stage">
+      <img class="side" id="prev" alt=""><img class="side" id="next" alt="">
+      <video id="reel" src="video/reel.mp4" poster="poster/ascend.jpg" muted loop playsinline preload="auto" aria-label="Silent reel with a short moment from each of the 15 videos"></video>
+    </div>
+  </div>
+  <div class="line">
+    <div class="bar">
+      <button id="toggle" aria-label="Play reel"></button>
+      <div class="now"><a id="now" href="#ascend">Ascend High Street Centre</a></div>
+      <div class="time" id="time">0:00 / 0:36</div>
+    </div>
+    <div class="scroll" id="tl"><div class="track">
+      <input id="scrub" type="range" min="0" max="36" step="0.05" value="0" aria-label="Scrub the reel">
+      <div class="clips" id="clips"></div>
+      <div class="head" id="head"></div>
+    </div></div>
+  </div>
+</header>
+
+<noscript><p style="padding:24px">This page needs JavaScript to play the videos.</p></noscript>
+<main>
+  <section class="band" id="work"><div class="in">
+    <h2>Vertical</h2>
+    <p class="lead">Twelve finished pieces for phones. Open any one to watch it with sound.</p>
+    <div class="tall" id="tall"></div>
+    <h2 class="sub">Widescreen</h2>
+    <p class="lead">An ad, a hospital product film and a course lesson.</p>
+    <div class="wide" id="wide"></div>
+  </div></section>
+
+  <section class="band look" id="closer"><div class="in">
+    <h2>Look closer</h2>
+    <p class="lead" style="color:inherit">Four moments worth pausing on. Each link opens the video at that second.</p>
+    <ul id="moments"></ul>
+  </div></section>
+</main>
+
+<footer class="band" id="contact"><div class="in">
+  <div><h2>Casey Ortiz</h2><p>Video editor</p></div>
+  <div data-contact hidden><a id="mail"></a></div>
+  <a class="btn" href="#top" id="up">Back to the reel</a>
+</div></footer>
+
+<dialog id="player" aria-labelledby="ptitle"><div class="play">
+  <video id="full" controls playsinline preload="metadata"></video>
+  <div>
+    <h2 id="ptitle" tabindex="-1"></h2><p id="pdesc"></p>
+    <div class="keys"><button id="back">Previous</button><button id="fwd">Next</button><button id="close">Close</button></div>
+  </div>
+</div></dialog>
+
+<script>
+{
+// ---- Edit here ----
+// Put your public email between the quotes and the contact section and menu link appear.
+const EMAIL = 'caseyortiz20@gmail.com';
+
+// id, title, short name on the timeline, description, seconds, widescreen?
+const V = [
+ ['ascend','Ascend High Street Centre','Ascend','Property tour with animated figures and captions.',92],
+ ['hope-jewels','Hope Jewels','Jewels','Talk highlights cut with jewellery close-ups and glowing graphics.',92],
+ ['revenue','Revenue vs income','Revenue','Business explainer with charts that build as Adrian talks.',49],
+ ['aerochat','AeroChat','AeroChat','Podcast clip with AI visuals cut into the conversation.',52],
+ ['amy','Maythematics: Teacher Amy','Amy','Tuition ad with a black-and-white hook and step-by-step cards.',82],
+ ['benson','Financial advisor ad','Advisor ad','A personal story about fatherhood, with titles layered around the speaker.',55,1],
+ ['led-strips','Can you see the dots?','LED strips','Smart-home explainer comparing LED strips, with product close-ups.',93],
+ ['louisa','Learn with Louisa','Louisa','Interview clip with Christian Oh, cut across several cameras.',105],
+ ['ia-splint','IA Splint','IA Splint','Product film for a wrist splint, Tan Tock Seng Hospital.',40,1],
+ ['samiha','Teacher Samiha','Samiha','Short maths lesson with the teacher and tablet in one frame.',42],
+ ['raymond','Raymond Win and Bryan Ching','Raymond','Client testimonial that moves between single and split frames.',62],
+ ['jeremiah','Maythematics: Teacher Jeremiah','Jeremiah','Secondary 1 maths ad with worked questions on screen.',65],
+ ['plouton','Plouton AI','Plouton AI','Three-person podcast clip on finance tools that don’t talk to each other.',91],
+ ['alex','Maythematics: Teacher Alex','Alex','Teacher introduction with classroom footage.',92],
+ ['joyful','Joyful Marketing','Joyful','Course lesson with two cameras and illustrated branding. 67-second excerpt.',67,1],
+].map(([id,title,short,desc,len,wide])=>({id,title,short,desc,len,wide}));
+const M = [
+ ['captions','ascend',22,'Numbers you can’t miss','The rent figure takes over the frame while cash falls through the shot.'],
+ ['charts','revenue',5,'Charts that follow the voice','The revenue line climbs from S$100k to S$500k as he says it.'],
+ ['graphics','hope-jewels',14,'Graphics in the brand’s world','A top-seller list lit like stones in a display case.'],
+ ['angles','raymond',9,'Two people, one phone screen','Both sides of the conversation stay visible, with name tags.'],
+];
+// -------------------
+
+const $ = id => document.getElementById(id), SEG = 2.4;
+const mmss = s => Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const setHash = h => { try { history.replaceState(null,'',h); } catch { /* some browsers refuse this for a file opened from disk */ } };
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+if (EMAIL) {
+  document.querySelectorAll('[data-contact]').forEach(e => e.hidden = false);
+  $('mail').textContent = EMAIL; $('mail').href = 'mailto:'+EMAIL;
+}
+
+// gallery
+const card = v => `<a class="card" href="#${v.id}" data-id="${v.id}"><div class="shot"><img src="poster/${v.id}.jpg" alt="" loading="lazy"><b>${mmss(v.len)}</b></div><h3>${v.title}</h3><p>${v.desc}</p></a>`;
+const first = ['ascend','hope-jewels','aerochat','revenue'];
+const tall = V.filter(v => !v.wide), rank = v => first.includes(v.id) ? first.indexOf(v.id) : 9;
+const T = [...tall].sort((a,b) => rank(a)-rank(b)), W = V.filter(v => v.wide), order = [...T,...W];
+$('tall').innerHTML = T.map(card).join('');
+$('wide').innerHTML = W.map(card).join('');
+$('moments').innerHTML = M.map(([img,id,t,h,p]) => `<li><img src="detail/${img}.jpg" alt="" loading="lazy"><h3>${h}</h3><p>${p}</p><a href="#${id}" data-at="${t}">Play from ${mmss(t)}</a></li>`).join('');
+
+// silent preview on hover or keyboard focus
+document.querySelectorAll('.card').forEach(c => {
+  const on = () => {
+    if (calm || c.querySelector('video')) return;
+    const v = document.createElement('video');
+    Object.assign(v,{muted:true,loop:true,playsInline:true,src:`loop/${c.dataset.id}.mp4`});
+    v.play().catch(()=>{}); c.querySelector('img').after(v);
+  }, off = () => c.querySelector('video')?.remove();
+  c.addEventListener('pointerenter', e => e.pointerType==='mouse' && on());
+  c.addEventListener('pointerleave', off);
+  c.addEventListener('focus', on); c.addEventListener('blur', off);
+});
+
+// reel and timeline
+const reel = $('reel'), icons = {play:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2l13 8-13 8z"/></svg>',pause:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg>'};
+let cur = -1, touched = 0, wanted = !calm, shown = true;
+$('clips').innerHTML = V.map((v,i) => `<button data-i="${i}" aria-label="Jump to ${v.title}"><img src="poster/${v.id}.jpg" alt=""><span>${v.short}</span></button>`).join('');
+const clips = [...$('clips').children];
+const draw = t => {
+  $('head').style.left = t/36*100+'%'; $('scrub').value = t; $('time').textContent = mmss(t)+' / 0:36';
+  const i = Math.min(14, Math.floor((t+.02)/SEG));
+  if (i === cur) return;
+  cur = i; const n = V.length;
+  clips.forEach((c,k) => c.setAttribute('aria-current', k===i));
+  $('now').textContent = 'Watch '+V[i].title; $('now').href = '#'+V[i].id;
+  $('prev').src = `poster/${V[(i+n-1)%n].id}.jpg`; $('next').src = `poster/${V[(i+1)%n].id}.jpg`;
+  const box = $('tl'), c = clips[i];
+  if (box.scrollWidth > box.clientWidth && Date.now()-touched > 4000)
+    box.scrollTo({left:c.offsetLeft-box.clientWidth/2+c.offsetWidth/2, behavior:calm?'auto':'smooth'});
+};
+const seek = t => { reel.currentTime = t; draw(t); };
+const icon = () => { $('toggle').innerHTML = reel.paused ? icons.play : icons.pause; $('toggle').setAttribute('aria-label', reel.paused ? 'Play reel' : 'Pause reel'); };
+const tick = () => { if (!reel.paused) { draw(reel.currentTime); requestAnimationFrame(tick); } };
+const sync = () => { if (wanted && shown && !$('player').open) reel.play().catch(()=>{}); else reel.pause(); };
+reel.addEventListener('play', () => { icon(); tick(); });
+reel.addEventListener('pause', icon);
+$('toggle').onclick = () => { wanted = reel.paused; sync(); };
+$('scrub').oninput = e => seek(+e.target.value);
+$('tl').addEventListener('pointerdown', () => touched = Date.now());
+$('clips').onclick = e => { const b = e.target.closest('button'); if (b) seek(b.dataset.i*SEG+.02); };
+const seen = new IntersectionObserver(([e]) => { shown = e.isIntersecting; sync(); });
+seen.observe(document.querySelector('.top'));
+icon(); draw(0); sync();
+
+// player: every video has its own address, such as #aerochat
+const box = $('player'), full = $('full');
+let at = 0, playing = null;
+const show = (id, t=0) => {
+  const v = V.find(x => x.id === id); if (!v) return;
+  if (!box.showModal) { location.href = `video/${id}.mp4`; return; } // very old browsers: open the file itself
+  playing = v;
+  $('ptitle').textContent = v.title; $('pdesc').textContent = v.desc;
+  full.poster = `poster/${id}.jpg`; full.src = `video/${id}.mp4`+(t?`#t=${t}`:'');
+  full.style.aspectRatio = v.wide ? '16/9' : '9/16';
+  full.style.height = v.wide ? 'auto' : '100vh'; full.style.width = v.wide ? '100%' : 'auto';
+  if (!box.open) box.showModal();
+  $('ptitle').focus({preventScroll:true}); box.scrollTop = 0;
+  sync(); full.play().catch(()=>{});
+};
+const route = () => { const id = location.hash.slice(1); if (V.some(v => v.id === id)) { show(id, at); at = 0; } else if (box.open) box.close(); };
+const step = d => { const i = order.indexOf(playing), v = order[(i+d+order.length)%order.length]; setHash('#'+v.id); show(v.id); };
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const id = a.getAttribute('href').slice(1);
+  if (V.some(v => v.id === id)) { e.preventDefault(); setHash('#'+id); show(id, +a.dataset.at||0); }
+});
+$('up').onclick = e => { e.preventDefault(); scrollTo({top:0}); };
+box.addEventListener('close', () => { full.pause(); full.removeAttribute('src'); full.load(); playing = null; if (V.some(v => '#'+v.id === location.hash)) setHash('#work'); sync(); });
+$('close').onclick = () => box.close();
+$('back').onclick = () => step(-1); $('fwd').onclick = () => step(1);
+box.addEventListener('keydown', e => { if (e.target === full) return; if (e.key==='ArrowRight') step(1); if (e.key==='ArrowLeft') step(-1); });
+addEventListener('hashchange', route); route();
+}
+</script>
+</body>
+</html>
